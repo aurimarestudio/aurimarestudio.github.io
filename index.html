@@ -32,7 +32,7 @@ body::before{
 html[data-lang="ko"] [lang="en"]:not(html),
 html[data-lang="en"] [lang="ko"]:not(html){display:none}
 
-main{width:min(100% - 2rem,760px); margin:0 auto; padding:2rem 0 1rem}
+main{width:min(100% - 2rem,860px); margin:0 auto; padding:2rem 0 1rem}
 .grid{display:grid; grid-template-columns:repeat(4,1fr); gap:var(--gap)}
 
 .card{
@@ -74,7 +74,8 @@ h1{font:600 1.9rem/1.2 Georgia,"Times New Roman",serif; letter-spacing:.01em}
 .mail:hover{background:var(--gold); color:var(--card)}
 
 /* 스토어 카드 */
-.store{grid-column:span 2; display:flex; flex-direction:column}
+.stores{grid-column:1/-1; display:grid; grid-template-columns:repeat(3,1fr); gap:var(--gap)}
+.store{display:flex; flex-direction:column}
 .thumb{
   position:relative; aspect-ratio:16/9; display:grid; place-items:center; overflow:hidden;
   background:linear-gradient(135deg,#4169E1,#1B2A63);
@@ -115,7 +116,7 @@ footer{text-align:center; padding:1.75rem 0 calc(1rem + env(safe-area-inset-bott
   .name{min-width:0}
   h1{font-size:1.6rem}
   .toggle{order:3; margin-left:auto}
-  .store{grid-column:1/-1}
+  .stores{grid-template-columns:1fr}
   .youtube{grid-template-columns:1fr}
   .youtube .thumb{aspect-ratio:16/9; min-height:0}
 }
@@ -133,8 +134,7 @@ footer{text-align:center; padding:1.75rem 0 calc(1rem + env(safe-area-inset-bott
       <div class="top">
         <div class="logo">
           <span aria-hidden="true">A</span>
-          <!-- ▼ 로고(정사각형 권장): 주석을 풀고 경로를 바꾸세요 -->
-          <!-- <img src="images/logo.png" alt="Aurimare 로고"> -->
+          <img src="images/logo.jpg" alt="Aurimare 로고">
         </div>
         <div class="name">
           <h1>Aurimare</h1>
@@ -150,74 +150,57 @@ footer{text-align:center; padding:1.75rem 0 calc(1rem + env(safe-area-inset-bott
       <a class="mail" href="mailto:aurimarestudio@gmail.com"><span lang="ko">문의</span><span lang="en">Contact</span><span>aurimarestudio@gmail.com</span></a>
     </header>
 
-    <!-- 2~5. 스토어 카드 -->
-    <a class="card store " style="--i:1" href="https://ctee.kr/place/aurimarestudio" target="_blank" rel="noopener noreferrer">
-      <div class="thumb">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6zM6 3v18M3 7h3M3 12h3M3 17h3M10 8h5M10 12h5"/></svg>
-        <!-- ▼ 대표이미지(권장 1200×675, 16:9): 아래 줄의 주석을 풀고 파일 경로를 바꾸세요 -->
-        <!-- <img src="images/ctee.jpg" alt="KR · 크티 스토어 대표이미지" loading="lazy"> -->
-      </div>
-      <div class="body">
-        <div>
-          <p class="tag"><span lang="ko">국내 스토어</span><span lang="en">Korean store</span></p>
-          <h2>KR · 크티 스토어</h2>
-          <p class="desc"><span lang="ko">플래너 · 3톤 스티커 번들</span><span lang="en">Planners · 3-tone sticker bundles</span></p>
+    <!-- 2~4. 스토어 카드 -->
+    <div class="stores">
+      <a class="card store" style="--i:1" href="https://ctee.kr/place/aurimarestudio" target="_blank" rel="noopener noreferrer">
+        <div class="thumb">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6zM6 3v18M3 7h3M3 12h3M3 17h3M10 8h5M10 12h5"/></svg>
+          <img src="images/ctee.jpg" alt="KR · 크티 스토어 메인 화면" loading="lazy">
         </div>
-        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-      </div>
-    </a>
-    <a class="card store " style="--i:2" href="https://aurimare.gumroad.com" target="_blank" rel="noopener noreferrer">
-      <div class="thumb">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-2-5-2-8-1v13c3-1 6-1 8 1 2-2 5-2 8-1V5c-3-1-6-1-8 1zm0 0v13"/></svg>
-        <!-- ▼ 대표이미지(권장 1200×675, 16:9): 아래 줄의 주석을 풀고 파일 경로를 바꾸세요 -->
-        <!-- <img src="images/gumroad.jpg" alt="Gumroad 대표이미지" loading="lazy"> -->
-      </div>
-      <div class="body">
-        <div>
-          <p class="tag"><span lang="ko">디지털 다운로드</span><span lang="en">Digital downloads</span></p>
-          <h2>Gumroad</h2>
-          <p class="desc"><span lang="ko">영문 플래너 · 번들</span><span lang="en">English planners · Bundles</span></p>
+        <div class="body">
+          <div>
+            <p class="tag"><span lang="ko">국내 스토어</span><span lang="en">Korean store</span></p>
+            <h2>KR · 크티 스토어</h2>
+            <p class="desc"><span lang="ko">플래너 · 3톤 스티커 번들</span><span lang="en">Planners · 3-tone sticker bundles</span></p>
+          </div>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
         </div>
-        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-      </div>
-    </a>
-    <a class="card store " style="--i:3" href="https://aurimare.itch.io" target="_blank" rel="noopener noreferrer">
-      <div class="thumb">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
-        <!-- ▼ 대표이미지(권장 1200×675, 16:9): 아래 줄의 주석을 풀고 파일 경로를 바꾸세요 -->
-        <!-- <img src="images/itch.jpg" alt="Itch.io 대표이미지" loading="lazy"> -->
-      </div>
-      <div class="body">
-        <div>
-          <p class="tag"><span lang="ko">사운드</span><span lang="en">Sound</span></p>
-          <h2>Itch.io</h2>
-          <p class="desc"><span lang="ko">BGM · 게임 오디오 · 번들</span><span lang="en">BGM · Game audio · Bundles</span></p>
+      </a>
+      <a class="card store" style="--i:2" href="https://aurimare.gumroad.com" target="_blank" rel="noopener noreferrer">
+        <div class="thumb">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-2-5-2-8-1v13c3-1 6-1 8 1 2-2 5-2 8-1V5c-3-1-6-1-8 1zm0 0v13"/></svg>
+          <img src="images/gumroad.jpg" alt="Gumroad 스토어 메인 화면" loading="lazy">
         </div>
-        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-      </div>
-    </a>
-    <a class="card store " style="--i:4" href="https://www.redbubble.com/people/AurimareStudio/shop" target="_blank" rel="noopener noreferrer">
-      <div class="thumb">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v9l-7 7H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm9 18v-5a2 2 0 0 1 2-2h5"/></svg>
-        <!-- ▼ 대표이미지(권장 1200×675, 16:9): 아래 줄의 주석을 풀고 파일 경로를 바꾸세요 -->
-        <!-- <img src="images/redbubble.jpg" alt="Redbubble 대표이미지" loading="lazy"> -->
-      </div>
-      <div class="body">
-        <div>
-          <p class="tag"><span lang="ko">실물 상품</span><span lang="en">Physical goods</span></p>
-          <h2>Redbubble</h2>
-          <p class="desc"><span lang="ko">실물 스티커 · 굿즈</span><span lang="en">Physical stickers · Merch</span></p>
+        <div class="body">
+          <div>
+            <p class="tag"><span lang="ko">디지털 다운로드</span><span lang="en">Digital downloads</span></p>
+            <h2>Gumroad</h2>
+            <p class="desc"><span lang="ko">영문 플래너 · 번들</span><span lang="en">English planners · Bundles</span></p>
+          </div>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
         </div>
-        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-      </div>
-    </a>
+      </a>
+      <a class="card store" style="--i:3" href="https://aurimare.itch.io" target="_blank" rel="noopener noreferrer">
+        <div class="thumb">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+          <img src="images/itch.jpg" alt="Itch.io 스토어 메인 화면" loading="lazy">
+        </div>
+        <div class="body">
+          <div>
+            <p class="tag"><span lang="ko">사운드</span><span lang="en">Sound</span></p>
+            <h2>Itch.io</h2>
+            <p class="desc"><span lang="ko">BGM · 게임 오디오 · 번들</span><span lang="en">BGM · Game audio · Bundles</span></p>
+          </div>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </div>
+      </a>
+    </div>
 
     <!-- 6. YouTube -->
     <a class="card store youtube" style="--i:5" href="https://www.youtube.com/@aurimarestudio" target="_blank" rel="noopener noreferrer">
       <div class="thumb">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg>
-        <!-- ▼ 대표이미지(16:9 권장): 주석을 풀고 경로를 바꾸세요 -->
-        <!-- <img src="images/youtube.jpg" alt="YouTube 대표이미지" loading="lazy"> -->
+        <img src="images/youtube.jpg" alt="YouTube 채널 메인 화면" loading="lazy">
         <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       </div>
       <div class="body">
