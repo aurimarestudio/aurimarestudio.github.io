@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aurimare · All links in one place</title>
+<meta name="description" content="Aurimare(아우리마레) — 오리지널 음악, 유화 스티커, 디지털 플래너">
+<meta name="theme-color" content="#4169E1">
+<style>
+:root{
+  --bg:#4169E1; --card:#0B1026; --gold:#F6C445; --cream:#F5F1E8;
+  --muted:rgba(245,241,232,.72); --line:rgba(245,241,232,.12);
+  --radius:1.25rem; --gap:.8rem;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh; background:var(--bg); color:var(--cream); line-height:1.6;
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif;
+  word-break:keep-all; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+/* 배경의 은은한 달빛 */
+body::before{
+  content:""; position:fixed; inset:-20%; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(circle at 72% 22%,rgba(245,241,232,.14),transparent 32%),
+    radial-gradient(circle at 22% 78%,rgba(11,16,38,.18),transparent 38%);
+  animation:tide 16s ease-in-out infinite alternate;
+}
+@keyframes tide{to{transform:translate3d(-4%,3%,0)}}
+
+/* 언어 전환 */
+html[data-lang="ko"] [lang="en"]:not(html),
+html[data-lang="en"] [lang="ko"]:not(html){display:none}
+
+main{width:min(100% - 2rem,760px); margin:0 auto; padding:2rem 0 1rem}
+.grid{display:grid; grid-template-columns:repeat(4,1fr); gap:var(--gap)}
+
+.card{
+  position:relative; background:var(--card); border:1px solid var(--line);
+  border-radius:var(--radius); color:inherit; text-decoration:none; overflow:hidden; min-width:0;
+  animation:rise .7s cubic-bezier(.2,.75,.25,1) both; animation-delay:calc(var(--i)*70ms);
+  transition:translate .25s ease,border-color .25s ease,box-shadow .25s ease,scale .15s ease;
+}
+@keyframes rise{from{opacity:0; transform:translateY(18px)}}
+a.card:hover{translate:0 -4px; border-color:var(--gold); box-shadow:0 16px 34px rgba(11,16,38,.4)}
+a.card:active{scale:.98}
+a:focus-visible,button:focus-visible{outline:2px solid var(--cream); outline-offset:3px}
+
+/* 소개 카드 */
+.intro{grid-column:1/-1; padding:1.5rem}
+.top{display:flex; align-items:center; gap:1rem; flex-wrap:wrap}
+.logo{
+  position:relative; width:76px; height:76px; flex:none; border-radius:50%; overflow:hidden;
+  display:grid; place-items:center; border:2px solid var(--gold);
+  background:radial-gradient(circle at 35% 30%,#4169E1,#0B1026);
+  color:var(--gold); font:italic 2.1rem Georgia,serif;
+}
+.logo img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.name{flex:1; min-width:9rem}
+h1{font:600 1.9rem/1.2 Georgia,"Times New Roman",serif; letter-spacing:.01em}
+.name p{color:var(--gold); font-size:.85rem}
+.toggle{display:flex; padding:3px; border-radius:99px; background:rgba(65,105,225,.22); border:1px solid var(--line)}
+.toggle button{
+  font:600 .78rem/1 inherit; font-family:inherit; min-width:44px; min-height:34px; border:0; border-radius:99px;
+  background:none; color:var(--muted); cursor:pointer; transition:background .25s,color .25s;
+}
+.toggle button[aria-pressed="true"]{background:var(--gold); color:var(--card)}
+.about{margin:1.2rem 0; font-size:1.02rem}
+.mail{
+  display:inline-flex; flex-wrap:wrap; gap:.15rem .5rem; padding:.55rem .95rem; border-radius:99px;
+  border:1px solid rgba(246,196,69,.4); color:var(--gold); text-decoration:none; font-size:.85rem;
+  transition:background .25s,color .25s; overflow-wrap:anywhere;
+}
+.mail:hover{background:var(--gold); color:var(--card)}
+
+/* 스토어 카드 */
+.store{grid-column:span 2; display:flex; flex-direction:column}
+.thumb{
+  position:relative; aspect-ratio:16/9; display:grid; place-items:center; overflow:hidden;
+  background:linear-gradient(135deg,#4169E1,#1B2A63);
+}
+.thumb img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .5s ease}
+.store:hover .thumb img{transform:scale(1.05)}
+svg{fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
+.thumb svg{width:42px; height:42px; color:var(--gold)}
+.body{display:flex; align-items:flex-end; justify-content:space-between; gap:.75rem; padding:1rem 1.15rem 1.15rem; flex:1}
+.tag{color:var(--gold); font-size:.72rem; font-weight:600; letter-spacing:.04em}
+h2{font-size:1.12rem; line-height:1.4; margin:.1rem 0}
+.desc{color:var(--muted); font-size:.86rem}
+.arrow{width:22px; height:22px; flex:none; color:var(--gold); transition:transform .25s}
+a.card:hover .arrow{transform:translate(3px,-3px)}
+
+/* YouTube 카드 */
+.youtube{grid-column:1/-1; display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.youtube .thumb{aspect-ratio:auto; min-height:170px}
+.youtube .body{align-items:center}
+.youtube .thumb svg{width:56px; height:56px}
+.eq{position:absolute; bottom:14px; left:16px; display:flex; align-items:flex-end; gap:4px; height:22px}
+.eq i{width:4px; height:100%; border-radius:4px; background:var(--gold); transform-origin:bottom; animation:eq 1.2s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:-.7s} .eq i:nth-child(3){animation-delay:-.3s} .eq i:nth-child(4){animation-delay:-1s}
+@keyframes eq{from{transform:scaleY(.25)}}
+
+/* SNS */
+.sns{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.4rem; padding:1rem .25rem; font-size:.75rem; color:var(--muted)}
+.sns svg{width:26px; height:26px; color:var(--gold)}
+.sns:hover{color:var(--cream)}
+
+footer{text-align:center; padding:1.75rem 0 calc(1rem + env(safe-area-inset-bottom)); font-size:.78rem; font-weight:600; color:var(--cream)}
+
+@media (max-width:600px){
+  :root{--gap:.6rem}
+  main{width:calc(100% - 1.5rem); padding-top:.75rem}
+  .intro{padding:1.2rem}
+  .logo{width:64px; height:64px}
+  .name{min-width:0}
+  h1{font-size:1.6rem}
+  .toggle{order:3; margin-left:auto}
+  .store{grid-column:1/-1}
+  .youtube{grid-template-columns:1fr}
+  .youtube .thumb{aspect-ratio:16/9; min-height:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before{animation:none!important; transition:none!important}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="grid">
+
+    <!-- 1. 소개 카드 -->
+    <header class="card intro" style="--i:0">
+      <div class="top">
+        <div class="logo">
+          <span aria-hidden="true">A</span>
+          <!-- ▼ 로고(정사각형 권장): 주석을 풀고 경로를 바꾸세요 -->
+          <!-- <img src="images/logo.png" alt="Aurimare 로고"> -->
+        </div>
+        <div class="name">
+          <h1>Aurimare</h1>
+          <p><span lang="ko">음악 · 스티커 · 플래너</span><span lang="en">Music · Stickers · Planners</span></p>
+        </div>
+        <div class="toggle" role="group" aria-label="Language / 언어">
+          <button type="button" data-set="ko" aria-pressed="true">KR</button>
+          <button type="button" data-set="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+      <p class="about" lang="ko">Aurimare(아우리마레)에 오신 걸 환영합니다 ✨ 잔잔한 오리지널 음악, 도톰한 붓터치 유화 스티커, 굿노트·노타빌리티·노션용 하이퍼링크 디지털 플래너를 만듭니다.</p>
+      <p class="about" lang="en">Welcome to Aurimare ✨ Cozy original music, impasto oil-paint stickers, and hyperlinked digital planners for GoodNotes, Notability &amp; Notion.</p>
+      <a class="mail" href="mailto:aurimarestudio@gmail.com"><span lang="ko">문의</span><span lang="en">Contact</span><span>aurimarestudio@gmail.com</span></a>
+    </header>
+
+    <!-- 2~5. 스토어 카드 -->
+    <a class="card store " style="--i:1" href="https://ctee.kr/place/aurimarestudio" target="_blank" rel="noopener noreferrer">
+      <div class="thumb">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6zM6 3v18M3 7h3M3 12h3M3 17h3M10 8h5M10 12h5"/></svg>
+        <!-- ▼ 대표이미지(권장 1200×675, 16:9): 아래 줄의 주석을 풀고 파일 경로를 바꾸세요 -->
+        <!-- <img src="images/ctee.jpg" alt="KR · 크티 스토어 대표이미지" loading="lazy"> -->
+      </div>
+      <div class="body">
+        <div>
+          <p class="tag"><span lang="ko">국내 스토어</span><span lang="en">Korean store</span></p>
+          <h2>KR · 크티 스토어</h2>
+          <p class="desc"><span lang="ko">플래너 · 3톤 스티커 번들</span><span lang="en">Planners · 3-tone sticker bundles</span></p>
+        </div>
+        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </div>
+    </a>
+    <a class="card store " style="--i:2" href="https://aurimare.gumroad.com" target="_blank" rel="noopener noreferrer">
+      <div class="thumb">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-2-5-2-8-1v13c3-1 6-1 8 1 2-2 5-2 8-1V5c-3-1-6-1-8 1zm0 0v13"/></svg>
+        <!-- ▼ 대표이미지(권장 1200×675, 16:9): 아래 줄의 주석을 풀고 파일 경로를 바꾸세요 -->
+        <!-- <img src="images/gumroad.jpg" alt="Gumroad 대표이미지" loading="lazy"> -->
+      </div>
+      <div class="body">
+        <div>
+          <p class="tag"><span lang="ko">디지털 다운로드</span><span lang="en">Digital downloads</span></p>
+          <h2>Gumroad</h2>
+          <p class="desc"><span lang="ko">영문 플래너 · 번들</span><span lang="en">English planners · Bundles</span></p>
+        </div>
+        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </div>
+    </a>
+    <a class="card store " style="--i:3" href="https://aurimare.itch.io" target="_blank" rel="noopener noreferrer">
+      <div class="thumb">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+        <!-- ▼ 대표이미지(권장 1200×675, 16:9): 아래 줄의 주석을 풀고 파일 경로를 바꾸세요 -->
+        <!-- <img src="images/itch.jpg" alt="Itch.io 대표이미지" loading="lazy"> -->
+      </div>
+      <div class="body">
+        <div>
+          <p class="tag"><span lang="ko">사운드</span><span lang="en">Sound</span></p>
+          <h2>Itch.io</h2>
+          <p class="desc"><span lang="ko">BGM · 게임 오디오 · 번들</span><span lang="en">BGM · Game audio · Bundles</span></p>
+        </div>
+        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </div>
+    </a>
+    <a class="card store " style="--i:4" href="https://www.redbubble.com/people/AurimareStudio/shop" target="_blank" rel="noopener noreferrer">
+      <div class="thumb">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v9l-7 7H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm9 18v-5a2 2 0 0 1 2-2h5"/></svg>
+        <!-- ▼ 대표이미지(권장 1200×675, 16:9): 아래 줄의 주석을 풀고 파일 경로를 바꾸세요 -->
+        <!-- <img src="images/redbubble.jpg" alt="Redbubble 대표이미지" loading="lazy"> -->
+      </div>
+      <div class="body">
+        <div>
+          <p class="tag"><span lang="ko">실물 상품</span><span lang="en">Physical goods</span></p>
+          <h2>Redbubble</h2>
+          <p class="desc"><span lang="ko">실물 스티커 · 굿즈</span><span lang="en">Physical stickers · Merch</span></p>
+        </div>
+        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </div>
+    </a>
+
+    <!-- 6. YouTube -->
+    <a class="card store youtube" style="--i:5" href="https://www.youtube.com/@aurimarestudio" target="_blank" rel="noopener noreferrer">
+      <div class="thumb">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg>
+        <!-- ▼ 대표이미지(16:9 권장): 주석을 풀고 경로를 바꾸세요 -->
+        <!-- <img src="images/youtube.jpg" alt="YouTube 대표이미지" loading="lazy"> -->
+        <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="body">
+        <div>
+          <p class="tag">YouTube</p>
+          <h2>YouTube — Aurimare</h2>
+          <p class="desc"><span lang="ko">오리지널 음악 · 밤산책 플리</span><span lang="en">Original music · Night-walk playlists</span></p>
+        </div>
+        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </div>
+    </a>
+
+    <!-- 7. SNS -->
+    <a class="card sns" style="--i:6" href="https://www.instagram.com/aurimarestudio" target="_blank" rel="noopener noreferrer" aria-label="Instagram @aurimarestudio">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
+      <span>Instagram</span>
+    </a>
+    <a class="card sns" style="--i:7" href="https://www.tiktok.com/@aurimarestudio" target="_blank" rel="noopener noreferrer" aria-label="TikTok @aurimarestudio">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v12.5a4.5 4.5 0 1 1-4.5-4.5M14 3c.5 3 2.5 5 6 5.2"/></svg>
+      <span>TikTok</span>
+    </a>
+    <a class="card sns" style="--i:8" href="https://www.pinterest.com/aurimarestudio" target="_blank" rel="noopener noreferrer" aria-label="Pinterest @aurimarestudio">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.8 14.2A4.3 4.3 0 1 1 12.3 16c-1 0-1.8-.4-2.2-1.1M11.6 10.5 9 21"/></svg>
+      <span>Pinterest</span>
+    </a>
+    <a class="card sns" style="--i:9" href="mailto:aurimarestudio@gmail.com" aria-label="Email aurimarestudio@gmail.com">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+      <span>Email</span>
+    </a>
+  </div>
+
+  <footer>© 2026 Aurimare · All links in one place</footer>
+</main>
+
+<script>
+(function(){
+  var root=document.documentElement, buttons=document.querySelectorAll('.toggle button');
+  function setLang(lang){
+    root.dataset.lang=lang; root.lang=lang;
+    buttons.forEach(function(b){b.setAttribute('aria-pressed', String(b.dataset.set===lang))});
+    try{localStorage.setItem('aurimare-lang',lang)}catch(e){}
+  }
+  buttons.forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.set)})});
+  var saved=null;
+  try{saved=localStorage.getItem('aurimare-lang')}catch(e){}
+  setLang(saved==='ko'||saved==='en' ? saved : ((navigator.language||'ko').indexOf('ko')===0?'ko':'en'));
+})();
+</script>
+</body>
+</html>
