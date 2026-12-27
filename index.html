@@ -93,13 +93,9 @@ a.card:hover .arrow{transform:translate(3px,-3px)}
 
 /* YouTube 카드 */
 .youtube{grid-column:1/-1; display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
-.youtube .thumb{aspect-ratio:auto; min-height:170px}
+.youtube .thumb{aspect-ratio:16/9; min-height:0}
 .youtube .body{align-items:center}
 .youtube .thumb svg{width:56px; height:56px}
-.eq{position:absolute; bottom:14px; left:16px; display:flex; align-items:flex-end; gap:4px; height:22px}
-.eq i{width:4px; height:100%; border-radius:4px; background:var(--gold); transform-origin:bottom; animation:eq 1.2s ease-in-out infinite alternate}
-.eq i:nth-child(2){animation-delay:-.7s} .eq i:nth-child(3){animation-delay:-.3s} .eq i:nth-child(4){animation-delay:-1s}
-@keyframes eq{from{transform:scaleY(.25)}}
 
 /* SNS */
 .sns{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.4rem; padding:1rem .25rem; font-size:.75rem; color:var(--muted)}
@@ -201,7 +197,6 @@ footer{text-align:center; padding:1.75rem 0 calc(1rem + env(safe-area-inset-bott
       <div class="thumb">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg>
         <img src="images/youtube.jpg" alt="YouTube 채널 메인 화면" loading="lazy">
-        <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       </div>
       <div class="body">
         <div>
