@@ -33,7 +33,7 @@ html[data-lang="ko"] [lang="en"]:not(html),
 html[data-lang="en"] [lang="ko"]:not(html){display:none}
 
 main{width:min(100% - 2rem,860px); margin:0 auto; padding:2rem 0 1rem}
-.grid{display:grid; grid-template-columns:repeat(5,1fr); gap:var(--gap)}
+.grid{display:grid; grid-template-columns:repeat(4,1fr); gap:var(--gap)}
 
 .card{
   position:relative; background:var(--card); border:1px solid var(--line);
@@ -112,7 +112,7 @@ footer{text-align:center; padding:1.75rem 0 calc(1rem + env(safe-area-inset-bott
   .name{min-width:0}
   h1{font-size:1.6rem}
   .toggle{order:3; margin-left:auto}
-  .grid{grid-template-columns:repeat(3,1fr)}
+  .grid{grid-template-columns:repeat(2,1fr)}
   .stores{grid-template-columns:1fr}
   .youtube{grid-template-columns:1fr}
   .youtube .thumb{aspect-ratio:16/9; min-height:0}
@@ -210,10 +210,6 @@ footer{text-align:center; padding:1.75rem 0 calc(1rem + env(safe-area-inset-bott
     </a>
 
     <!-- 7. SNS -->
-    <a class="card sns" style="--i:6" href="https://www.youtube.com/@aurimarestudio" target="_blank" rel="noopener noreferrer" aria-label="YouTube @aurimarestudio">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg>
-      <span>YouTube</span>
-    </a>
     <a class="card sns" style="--i:7" href="https://www.threads.net/@aurimarestudio" target="_blank" rel="noopener noreferrer" aria-label="Threads @aurimarestudio">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8.5V15a2.5 2.5 0 0 0 5 0v-1a9 9 0 1 0-3.6 7.2"/></svg>
       <span>Threads</span>
